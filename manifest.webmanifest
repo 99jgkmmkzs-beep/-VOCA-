@@ -1,0 +1,19 @@
+{
+  "name": "능률 보카 수능 고난도",
+  "short_name": "능률 보카",
+  "description": "능률 보카 수능 고난도 - 표제어·숙어와 파생어를 훑어보고 퀴즈로 외우는 단어장",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#7A1E2B",
+  "background_color": "#101114",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

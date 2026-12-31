@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>능률 보카 수능 고난도</title>
+<meta name="description" content="능률 보카 수능 고난도 - 표제어·숙어와 파생어를 훑어보고 퀴즈로 외우는 단어장">
+<meta name="theme-color" content="#7A1E2B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="능률 보카">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --red: #E5484D;
+  --red-bg: rgba(229, 72, 77, 0.12);
+  --green: #16A34A;
+  --green-bg: rgba(22, 163, 74, 0.12);
+  --amber: #D97706;
+  --amber-bg: rgba(217, 119, 6, 0.12);
+  --tag: #3B5BDB;
+  --tag-bg: rgba(59, 91, 219, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgba(255, 255, 255, 0.08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF6369;
+    --red-bg: rgba(255, 99, 105, 0.16);
+    --green: #3DD68C;
+    --green-bg: rgba(61, 214, 140, 0.16);
+    --amber: #F5A623;
+    --amber-bg: rgba(245, 166, 35, 0.16);
+    --tag: #9DB2FF;
+    --tag-bg: rgba(157, 178, 255, 0.16);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.header .meta {
+  font-size: 13px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.cat-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: var(--fill);
+  padding: 4px;
+  border-radius: 16px;
+}
+.cat-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--quiet);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 46px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.cat-btn .cat-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.cat-btn.active {
+  background: var(--card);
+  color: var(--text);
+}
+.cat-btn.active .cat-count {
+  color: var(--quiet);
+}
+.cat-btn:active {
+  transform: scale(0.97);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--fill);
+  padding: 4px;
+  border-radius: 14px;
+}
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--quiet);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.tab-btn.active {
+  background: var(--card);
+  color: var(--text);
+}
+.tab-btn:active, .btn:active, .chip:active, .opt-btn:active {
+  transform: scale(0.97);
+}
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.level-box {
+  background: #14181F linear-gradient(135deg, #1A1D24 0%, #40161F 52%, #7A1E2B 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.level-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.level-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+.level-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.level-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.level-big {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.level-big span {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+.level-next {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+}
+.level-box .bar-track {
+  background: rgba(255, 255, 255, 0.22);
+  height: 7px;
+}
+.level-box .bar-fill {
+  background: #FFFFFF;
+}
+.level-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.76);
+}
+.level-up-pill {
+  background: #FFFFFF;
+  color: #111214;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+}
+.opt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+.opt-btn {
+  display: flex;
+  align-items: center;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat-box {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.stat-val {
+  font-size: 18px;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
+.row-2.scope-solo { grid-template-columns: 1fr; }
+select, input[type="search"] {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+select:focus, input[type="search"]:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+input[type="search"]::placeholder {
+  color: var(--faint);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--quiet);
+  padding: 0 2px;
+}
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.word-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--fill);
+  border-radius: 12px;
+  min-height: 54px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.word-row:active {
+  transform: scale(0.99);
+}
+.word-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.word-en {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.word-ko {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.word-unit {
+  font-size: 11px;
+  color: var(--faint);
+}
+.type-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  vertical-align: 1px;
+}
+.masked {
+  color: transparent !important;
+  background: rgba(128, 134, 144, 0.22);
+  border-radius: 6px;
+  user-select: none;
+}
+.word-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  appearance: none;
+  border: none;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--quiet);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 10px;
+}
+.icon-btn.known {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.icon-btn.flagged {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.btn {
+  appearance: none;
+  border: none;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--key);
+  color: var(--on-key);
+  transition: transform 120ms ease-out;
+}
+.btn.secondary {
+  background: var(--fill);
+  color: var(--text);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin-bottom: 6px;
+}
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--key);
+  transition: width 180ms ease-out;
+}
+.quiz-prompt {
+  padding: 18px 8px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-unit-tag {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.quiz-q {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opt-btn {
+  appearance: none;
+  border: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 150ms ease-out;
+}
+.opt-btn.correct {
+  background: var(--green-bg);
+  color: var(--green);
+  font-weight: 700;
+}
+.opt-btn.wrong {
+  background: var(--red-bg);
+  color: var(--red);
+  font-weight: 700;
+}
+.result-score {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.result-score span {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.flash-card {
+  background: var(--fill);
+  border-radius: 20px;
+  padding: 28px 20px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 120ms ease-out;
+}
+.flash-card:active { transform: scale(0.985); }
+.flash-unit {
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.flash-en {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.flash-ko {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--key);
+  line-height: 1.45;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  width: 100%;
+}
+.flash-hint {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.flash-ex {
+  width: 100%;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+.flash-ex-en {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+.flash-ex-ko {
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.flash-derivs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+.flash-derivs .deriv-chip {
+  background: var(--card);
+  font-size: 12px;
+  padding: 4px 10px;
+  text-align: left;
+}
+.flash-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 8px;
+}
+.btn.good {
+  background: var(--green);
+  color: #FFFFFF;
+}
+.btn.amber-btn {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.mini-btn {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--quiet);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.deriv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.deriv-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.deriv-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 2px 8px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.day-panel {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 150ms ease-out;
+}
+.day-panel.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.day-head-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.day-head-sub {
+  font-weight: 600;
+  color: var(--faint);
+  margin-left: 2px;
+}
+.day-quick {
+  display: flex;
+  gap: 6px;
+}
+.quick-chip {
+  appearance: none;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.quick-chip:active { transform: scale(0.96); }
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.day-btn, .day-range-btn {
+  appearance: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 2px;
+  transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.day-btn {
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.day-btn .day-count {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--faint);
+  line-height: 1.1;
+}
+.day-btn.selected {
+  background: var(--key);
+  color: var(--on-key);
+}
+.day-btn.selected .day-count {
+  color: var(--on-key);
+  opacity: 0.68;
+}
+.day-btn:active, .day-range-btn:active { transform: scale(0.95); }
+.day-range-btn {
+  background: transparent;
+  color: var(--faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.day-range-btn.some {
+  background: var(--card);
+  color: var(--text);
+}
+.day-range-btn.all {
+  background: var(--key);
+  color: var(--on-key);
+}
+.scope-summary + .day-panel { margin-top: 8px; }
+.scope-summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 9px 12px;
+  line-height: 1.45;
+  text-align: center;
+  min-height: 38px;
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>능률 보카 수능 고난도</h1>
+    <div class="meta" id="totalMeta">전체 3,426단어</div>
+  </div>
+
+  <div class="cat-tabs" id="catTabs" role="tablist" aria-label="단어 종류">
+    <button class="cat-btn active" data-cat="hi" role="tab" aria-selected="true">표제어·숙어 <span class="cat-count" id="catCountHI">0</span></button>
+    <button class="cat-btn" data-cat="d" role="tab" aria-selected="false">파생어 <span class="cat-count" id="catCountD">0</span></button>
+  </div>
+
+  <div class="level-box">
+    <div class="level-top">
+      <div>
+        <div class="level-badge" id="lvBadge">표제어 · STAGE 1 / 8</div>
+        <div class="level-name" id="lvName">입문 · 첫걸음</div>
+      </div>
+      <div class="level-right">
+        <div class="level-big" id="lvBig">0 <span>/ 1,776</span></div>
+        <div class="level-next" id="lvNext">수련생까지 21개</div>
+      </div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="lvBar" style="width:0%"></div></div>
+    <div class="level-foot">
+      <span id="todayCount">오늘 외운 단어 +0개</span>
+      <span id="lvToast" class="level-up-pill hidden">경지 상승!</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tabListBtn" role="tab" aria-selected="true">전체 단어장</button>
+    <button class="tab-btn" id="tabFlashBtn" role="tab" aria-selected="false">하나씩 훑기</button>
+    <button class="tab-btn" id="tabQuizBtn" role="tab" aria-selected="false">퀴즈 푸는 곳</button>
+  </div>
+
+  <!-- TAB 1: 전체 단어장 -->
+  <div id="viewList">
+    <div class="card">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">전체</div>
+          <div class="stat-val" id="statTotal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">암기 완료</div>
+          <div class="stat-val" id="statKnown">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">체크·오답</div>
+          <div class="stat-val" id="statFlag">0</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="row-2" id="listScopeRow">
+          <select id="unitSelect" aria-label="단원 선택"></select>
+          <input type="search" id="searchInput" placeholder="영어 또는 한글 뜻 검색">
+        </div>
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="all">전체</button>
+          <button class="chip" data-filter="unknown">미암기</button>
+          <button class="chip" data-filter="flagged">체크·오답</button>
+          <button class="chip" data-filter="known">암기 완료</button>
+        </div>
+        <div class="chips" id="sortChips">
+          <button class="chip active" data-sort="unit">단원순</button>
+          <button class="chip" data-sort="az">A~Z순</button>
+          <button class="chip" data-sort="shuffle">순서 섞기</button>
+        </div>
+        <div class="chips" id="maskChips">
+          <button class="chip active" data-mask="none">모두 보기</button>
+          <button class="chip" data-mask="ko">뜻 가리기</button>
+          <button class="chip" data-mask="en">영어 가리기</button>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <span id="showingCount">0개</span>
+        <span id="maskHint"></span>
+      </div>
+
+      <div class="word-list" id="wordList"></div>
+      <button class="btn secondary hidden" id="loadMoreBtn">더 보기</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: 하나씩 훑기 -->
+  <div id="viewFlash" class="hidden">
+    <div class="card" id="flashSetup">
+      <div class="controls">
+        <div>
+          <div class="section-label">거를 단어</div>
+          <div class="chips" id="flashScopeChips">
+            <button class="chip active" data-fscope="unknown">미암기만</button>
+            <button class="chip" data-fscope="flagged">체크·오답만</button>
+            <button class="chip" data-fscope="all">전체</button>
+          </div>
+        </div>
+        <div id="flashPoolInfo" class="scope-summary"></div>
+        <div id="flashDayPanel" class="day-panel">
+          <div class="day-head">
+            <span class="day-head-label">DAY 선택 <span class="day-head-sub">여러 개 가능</span></span>
+            <div class="day-quick">
+              <button type="button" class="quick-chip" id="flashDayAll">전체</button>
+              <button type="button" class="quick-chip" id="flashDayClear">선택 해제</button>
+            </div>
+          </div>
+          <div class="day-grid" id="flashDayGrid"></div>
+        </div>
+        <select id="flashOrderSelect" aria-label="훑기 순서">
+          <option value="shuffle">랜덤 섞기</option>
+          <option value="unit">단원 순서</option>
+          <option value="az">A~Z 순서</option>
+        </select>
+      </div>
+      <button class="btn" id="startFlashBtn">훑기 시작</button>
+    </div>
+
+    <div class="card hidden" id="flashRun">
+      <div class="quiz-progress">
+        <span id="fProgText">1 / 50</span>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" id="fBackBtn">이전</button>
+          <button class="mini-btn" id="fExitBtn">설정</button>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="fBar" style="width:0%"></div></div>
+      <div class="flash-card" id="flashCard">
+        <div class="flash-unit" id="fUnit"></div>
+        <div class="flash-en" id="fEn"></div>
+        <div class="flash-ko hidden" id="fKo"></div>
+        <div class="flash-ex hidden" id="fEx">
+          <div class="flash-ex-en" id="fExEn"></div>
+          <div class="flash-ex-ko" id="fExKo"></div>
+        </div>
+        <div class="flash-derivs hidden" id="fDerivs"></div>
+        <div class="flash-hint" id="fHint">카드를 탭하면 뜻이 보여요</div>
+      </div>
+      <div class="flash-actions">
+        <button class="btn amber-btn" id="fFlagBtn">헷갈림</button>
+        <button class="btn secondary" id="fPassBtn">모르겠음</button>
+        <button class="btn good" id="fKnownBtn">외움 ✓</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="flashDone" style="text-align:center;">
+      <div style="font-size:20px;font-weight:800;">이번 세트 완료!</div>
+      <div class="flash-hint" id="fDoneMsg"></div>
+      <div class="row-2">
+        <button class="btn secondary" id="fResetBtn">설정으로</button>
+        <button class="btn" id="fAgainBtn">남은 미암기 다시</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 퀴즈 푸는 곳 -->
+  <div id="viewQuiz" class="hidden">
+    <!-- Quiz Setup -->
+    <div class="card" id="quizSetup">
+      <div>
+        <div class="section-label">범위 선택</div>
+        <div class="chips" id="quizScopeChips" style="margin-bottom:8px;">
+          <button class="chip active" data-qscope="days" id="quizScopeDays">선택한 DAY</button>
+          <button class="chip" data-qscope="flagged" id="quizScopeFlagged">체크·오답 단어만</button>
+        </div>
+        <div class="scope-summary" id="quizPoolInfo"></div>
+        <div id="quizDayPanel" class="day-panel">
+          <div class="day-head">
+            <span class="day-head-label">DAY 선택 <span class="day-head-sub">여러 개 가능</span></span>
+            <div class="day-quick">
+              <button type="button" class="quick-chip" id="quizDayAll">전체</button>
+              <button type="button" class="quick-chip" id="quizDayClear">선택 해제</button>
+            </div>
+          </div>
+          <div class="day-grid" id="quizDayGrid"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">문제 유형</div>
+        <div class="chips" id="quizDirChips">
+          <button class="chip active" data-dir="en2ko">영 → 한 (모고 독해)</button>
+          <button class="chip" data-dir="ko2en">한 → 영 (서술형)</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">문항 수</div>
+        <div class="chips" id="quizCountChips">
+          <button class="chip" data-cnt="10">10문제</button>
+          <button class="chip active" data-cnt="20">20문제</button>
+          <button class="chip" data-cnt="30">30문제</button>
+          <button class="chip" data-cnt="50">50문제</button>
+          <button class="chip" data-cnt="all">전체</button>
+        </div>
+      </div>
+
+      <button class="btn" id="startQuizBtn">퀴즈 시작</button>
+    </div>
+
+    <!-- Quiz Active -->
+    <div class="card hidden" id="quizRun">
+      <div class="quiz-progress">
+        <span id="qProgText">1 / 20</span>
+        <span id="qStreak" class="streak-pill hidden">0연속 정답</span>
+        <span id="qScoreText">맞음 0</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="qBar" style="width:0%"></div></div>
+
+      <div class="quiz-prompt">
+        <div class="quiz-unit-tag" id="qUnitTag"></div>
+        <div class="quiz-q" id="qText"></div>
+      </div>
+
+      <div class="opts" id="qOpts"></div>
+      <button class="btn secondary hidden" id="nextQBtn">다음 문제</button>
+    </div>
+
+    <!-- Quiz Result -->
+    <div class="card hidden" id="quizResult">
+      <div>
+        <div class="section-label">퀴즈 결과</div>
+        <div class="result-score" id="resScore">0 / 20 <span>(0%)</span></div>
+      </div>
+
+      <div class="row-2">
+        <button class="btn" id="retryWrongBtn">틀린 단어만 다시 풀기</button>
+        <button class="btn secondary" id="markCorrectBtn">맞힌 단어 외움 처리</button>
+      </div>
+      <button class="btn secondary" id="backSetupBtn">새 퀴즈 설정</button>
+
+      <div id="wrongSection">
+        <div class="section-label" id="wrongTitle">틀린 단어</div>
+        <div class="word-list" id="wrongList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vocab-data.js"></script>
+<script>
+(function() {
+  const RAW = window.NHV_DATA || { units: [], h: [], i: [], d: [] };
+  const UNITS = RAW.units || [];
+  // 저장 단위(표제어 h / 파생어 d / 숙어 i)는 그대로 두어 기존 저장값과 호환을 유지
+  const CAT_ORDER = ["h", "d", "i"];
+  const CAT_NAME = { h: "표제어", d: "파생어", i: "숙어" };
+  // 화면 탭은 두 개: 표제어·숙어(hi) / 파생어(d)
+  const TAB_ORDER = ["hi", "d"];
+  const TAB_NAME = { hi: "표제어·숙어", d: "파생어" };
+  const TAB_CATS = { hi: ["h", "i"], d: ["d"] };
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function dayLabel(d) { return "DAY " + pad2(d); }
+
+  const CATS = { h: [], d: [], i: [] };
+  (RAW.h || []).forEach((r, idx) => {
+    CATS.h.push({
+      cat: "h", idx, id: "h-" + idx,
+      en: r[0], ko: r[1], day: r[2], ex: r[3] || "", trans: r[4] || "",
+      uIdx: Math.floor((r[2] - 1) / 5), derivs: []
+    });
+  });
+  (RAW.i || []).forEach((r, idx) => {
+    CATS.i.push({
+      cat: "i", idx, id: "i-" + idx,
+      en: r[0], ko: r[1], day: r[2], ex: r[3] || "", trans: r[4] || "",
+      uIdx: Math.floor((r[2] - 1) / 5), derivs: []
+    });
+  });
+  const HEAD_BY_KEY = {};
+  CATS.h.forEach(w => { HEAD_BY_KEY["h" + w.idx] = w; });
+  CATS.i.forEach(w => { HEAD_BY_KEY["i" + w.idx] = w; });
+  (RAW.d || []).forEach((r, idx) => {
+    const parent = HEAD_BY_KEY[r[3]] || null;
+    const item = {
+      cat: "d", idx, id: "d-" + idx,
+      en: r[0], ko: r[1], day: r[2], ex: "", trans: "",
+      uIdx: Math.floor((r[2] - 1) / 5), parent, derivs: []
+    };
+    CATS.d.push(item);
+    if (parent) parent.derivs.push(item);
+  });
+
+  // 표제어·숙어 통합 목록: 교재 DAY 순서대로 그 날의 표제어 뒤에 그 날의 숙어를 붙임
+  const POOLS = {};
+  (function buildPools() {
+    const byDayH = Array.from({ length: 51 }, () => []);
+    const byDayI = Array.from({ length: 51 }, () => []);
+    CATS.h.forEach(w => { if (w.day >= 1 && w.day <= 50) byDayH[w.day].push(w); });
+    CATS.i.forEach(w => { if (w.day >= 1 && w.day <= 50) byDayI[w.day].push(w); });
+    const merged = [];
+    const seen = new Set();
+    for (let d = 1; d <= 50; d++) {
+      for (const w of byDayH[d]) { merged.push(w); seen.add(w); }
+      for (const w of byDayI[d]) { merged.push(w); seen.add(w); }
+    }
+    CATS.h.forEach(w => { if (!seen.has(w)) merged.push(w); });
+    CATS.i.forEach(w => { if (!seen.has(w)) merged.push(w); });
+    POOLS.hi = merged;
+    POOLS.d = CATS.d;
+  })();
+
+  function unitLine(w) {
+    const base = dayLabel(w.day);
+    if (w.cat === "d" && w.parent) return base + " · " + w.parent.en + "의 파생어";
+    return base;
+  }
+  // 단원 표기를 요소에 넣는다 — 숙어에는 작은 '숙어' 배지를 나란히 붙임
+  function setUnit(el, w) {
+    el.textContent = "";
+    el.appendChild(document.createTextNode(unitLine(w)));
+    if (w.cat === "i") {
+      const badge = document.createElement("span");
+      badge.className = "type-badge";
+      badge.textContent = "숙어";
+      el.appendChild(badge);
+    }
+  }
+
+  // Per-category, per-unit localStorage keys for known and flagged sets
+  function loadUnitSet(prefix, uIdx) {
+    try {
+      const raw = localStorage.getItem(prefix + uIdx);
+      return raw ? new Set(JSON.parse(raw)) : new Set();
+    } catch (e) {
+      return new Set();
+    }
+  }
+  function saveUnitSet(prefix, uIdx, set) {
+    try {
+      if (set.size === 0) localStorage.removeItem(prefix + uIdx);
+      else localStorage.setItem(prefix + uIdx, JSON.stringify([...set]));
+    } catch (e) {}
+  }
+
+  const knownByCat = {};
+  const flagByCat = {};
+  CAT_ORDER.forEach(cat => {
+    knownByCat[cat] = UNITS.map((_, i) => loadUnitSet("nhv_k_" + cat + "_", i));
+    flagByCat[cat] = UNITS.map((_, i) => loadUnitSet("nhv_f_" + cat + "_", i));
+  });
+
+  function isKnown(item) {
+    return knownByCat[item.cat][item.uIdx].has(item.idx);
+  }
+  function isFlagged(item) {
+    return flagByCat[item.cat][item.uIdx].has(item.idx);
+  }
+  function todayKey() {
+    const d = new Date();
+    return "nhv_today_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function getTodayAdded() {
+    try { return Number(localStorage.getItem(todayKey()) || "0"); } catch (e) { return 0; }
+  }
+  function bumpTodayAdded(delta) {
+    try {
+      const next = Math.max(0, getTodayAdded() + delta);
+      localStorage.setItem(todayKey(), String(next));
+    } catch (e) {}
+  }
+
+  function toggleKnown(item) {
+    const s = knownByCat[item.cat][item.uIdx];
+    if (s.has(item.idx)) {
+      s.delete(item.idx);
+      bumpTodayAdded(-1);
+    } else {
+      s.add(item.idx);
+      bumpTodayAdded(1);
+    }
+    saveUnitSet("nhv_k_" + item.cat + "_", item.uIdx, s);
+  }
+  function setFlagged(item, val) {
+    const s = flagByCat[item.cat][item.uIdx];
+    if (val) s.add(item.idx);
+    else s.delete(item.idx);
+    saveUnitSet("nhv_f_" + item.cat + "_", item.uIdx, s);
+  }
+  function toggleFlagged(item) {
+    setFlagged(item, !isFlagged(item));
+  }
+
+  // Elements
+  const tabListBtn = document.getElementById("tabListBtn");
+  const tabFlashBtn = document.getElementById("tabFlashBtn");
+  const tabQuizBtn = document.getElementById("tabQuizBtn");
+  const viewList = document.getElementById("viewList");
+  const viewFlash = document.getElementById("viewFlash");
+  const viewQuiz = document.getElementById("viewQuiz");
+
+  const unitSelect = document.getElementById("unitSelect");
+  const listScopeRow = document.getElementById("listScopeRow");
+  const searchInput = document.getElementById("searchInput");
+  const wordListEl = document.getElementById("wordList");
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  const showingCountEl = document.getElementById("showingCount");
+  const maskHintEl = document.getElementById("maskHint");
+
+  const statTotalEl = document.getElementById("statTotal");
+  const statKnownEl = document.getElementById("statKnown");
+  const statFlagEl = document.getElementById("statFlag");
+
+  const quizSetup = document.getElementById("quizSetup");
+  const quizRun = document.getElementById("quizRun");
+  const quizResult = document.getElementById("quizResult");
+
+  // State
+  let curCat = "h";
+  let curFilter = "all";
+  let curSort = "unit";
+  let curMask = "none";
+  let pageLimit = 80;
+  let filteredItems = [];
+  const revealedIds = new Set();
+  let shuffleRank = new Map();
+
+  const TIER_NAMES = ["입문 · 첫걸음", "수련생 · 어휘 시동", "숙련자 · 지문 해독", "고수 · 2등급권 돌파", "달인 · 1등급 사정권", "종사 · 빈칸·순서 지배자", "절정 · 모고 만점 궤도"];
+  const TIER_RATIOS = [0, 0.012, 0.035, 0.07, 0.12, 0.19, 0.26];
+  const TIERS = {};
+  TAB_ORDER.forEach(tab => {
+    const total = POOLS[tab].length;
+    const tiers = TIER_NAMES.map((name, i) => ({
+      min: Math.max(i === 0 ? 0 : 1, Math.round(total * TIER_RATIOS[i])),
+      name
+    }));
+    for (let i = 1; i < tiers.length; i++) {
+      if (tiers[i].min <= tiers[i - 1].min) tiers[i].min = tiers[i - 1].min + 1;
+    }
+    tiers.push({ min: total, name: "화경 · " + TAB_NAME[tab] + " 완전 정복" });
+    TIERS[tab] = tiers;
+  });
+  const lastTierIdx = { hi: -1, d: -1 };
+
+  // Scope value: "all" | "flagged" | "day-NN" (single DAY 01~50) | "unit-N" (5-day block, 0~9)
+  function parseScope(v) {
+    if (!v || v === "all") return { kind: "all" };
+    if (v === "flagged") return { kind: "flagged" };
+    if (v.indexOf("day-") === 0) return { kind: "day", day: parseInt(v.slice(4), 10) };
+    if (v.indexOf("unit-") === 0) return { kind: "unit", uIdx: parseInt(v.slice(5), 10) };
+    if (/^\d+$/.test(v)) return { kind: "unit", uIdx: Number(v) };
+    return { kind: "all" };
+  }
+  function inScope(item, scope) {
+    if (scope.kind === "all") return true;
+    if (scope.kind === "day") return item.day === scope.day;
+    if (scope.kind === "unit") return item.uIdx === scope.uIdx;
+    if (scope.kind === "flagged") return isFlagged(item);
+    return true;
+  }
+
+  function makeOption(value, label) {
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = label;
+    return opt;
+  }
+
+  // Remembered list scope per tab (session-only, this device)
+  const listScopeMem = { hi: "all", d: "all" };
+  TAB_ORDER.forEach(tab => {
+    try {
+      let v = sessionStorage.getItem("nhv_sel_list_" + tab);
+      if (!v && tab === "hi") {
+        v = sessionStorage.getItem("nhv_sel_list_h") || sessionStorage.getItem("nhv_sel_list_i");
+      }
+      if (v) listScopeMem[tab] = v;
+    } catch (e) {}
+  });
+  function rememberListScope() {
+    listScopeMem[curCat] = unitSelect.value;
+    try { sessionStorage.setItem("nhv_sel_list_" + curCat, unitSelect.value); } catch (e) {}
+  }
+
+  function fillUnitSelects() {
+    const words = POOLS[curCat];
+    const isDeriv = curCat === "d";
+    const dayCnt = new Array(51).fill(0);
+    const unitCnt = new Array(UNITS.length).fill(0);
+    words.forEach(w => {
+      if (w.day >= 1 && w.day <= 50) dayCnt[w.day]++;
+      if (w.uIdx >= 0 && w.uIdx < unitCnt.length) unitCnt[w.uIdx]++;
+    });
+    unitSelect.innerHTML = "";
+    if (isDeriv) {
+      // 파생어는 DAY 구분 없이 전체를 한 묶음으로
+      unitSelect.appendChild(makeOption("all", `전체 파생어 (${words.length.toLocaleString()}단어)`));
+    } else {
+      unitSelect.appendChild(makeOption("all", `전체 단원 (${words.length.toLocaleString()}단어)`));
+      const gDay = document.createElement("optgroup");
+      gDay.label = "DAY별 (하루씩)";
+      for (let d = 1; d <= 50; d++) {
+        gDay.appendChild(makeOption("day-" + pad2(d), `${dayLabel(d)} (${dayCnt[d]}단어)`));
+      }
+      unitSelect.appendChild(gDay);
+      const gUnit = document.createElement("optgroup");
+      gUnit.label = "5일 묶음";
+      UNITS.forEach((u, idx) => {
+        gUnit.appendChild(makeOption("unit-" + idx, `${u} (${unitCnt[idx]}단어)`));
+      });
+      unitSelect.appendChild(gUnit);
+    }
+    // 파생어 탭: 목록의 DAY 선택 상자를 숨기고 남은 입력칸이 한 줄을 채우게 함
+    unitSelect.classList.toggle("hidden", isDeriv);
+    listScopeRow.classList.toggle("scope-solo", isDeriv);
+    const want = listScopeMem[curCat] || "all";
+    unitSelect.value = [...unitSelect.options].some(o => o.value === want) ? want : "all";
+  }
+
+  // ---- 훑기·퀴즈의 DAY 다중 선택 (표제어·숙어 탭 전용, 파생어 탭은 DAY 없음) ----
+  const ALL_DAYS = Array.from({ length: 50 }, (_, i) => i + 1);
+  const dayCounts = new Array(51).fill(0);
+  POOLS.hi.forEach(w => { if (w.day >= 1 && w.day <= 50) dayCounts[w.day]++; });
+
+  function loadDaySel(key) {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        return new Set(arr.filter(d => Number.isInteger(d) && d >= 1 && d <= 50));
+      }
+    } catch (e) {}
+    return new Set();
+  }
+  function saveDaySel(key, set) {
+    try { sessionStorage.setItem(key, JSON.stringify([...set].sort((a, b) => a - b))); } catch (e) {}
+  }
+
+  const flashSel = loadDaySel("nhv_fdays");
+  const quizSel = loadDaySel("nhv_qdays");
+  let quizScope = "days";
+  try {
+    const qs = sessionStorage.getItem("nhv_qscope");
+    if (qs === "flagged" || qs === "days") quizScope = qs;
+  } catch (e) {}
+
+  // 선택한 DAY 요약: 연속 3일 이상은 "DAY 01~05"로 묶고, 길면 앞 3개 + "외 N일"
+  function dayRangeText(sel) {
+    const days = [...sel].filter(d => d >= 1 && d <= 50).sort((a, b) => a - b);
+    if (days.length === 0) return "";
+    if (days.length === 50) return "DAY 01~50";
+    const parts = [];
+    for (let i = 0; i < days.length;) {
+      let j = i;
+      while (j + 1 < days.length && days[j + 1] === days[j] + 1) j++;
+      const run = days.slice(i, j + 1);
+      if (run.length >= 3) parts.push({ text: `DAY ${pad2(run[0])}~${pad2(run[run.length - 1])}`, n: run.length });
+      else run.forEach(d => parts.push({ text: `DAY ${pad2(d)}`, n: 1 }));
+      i = j + 1;
+    }
+    if (parts.length <= 4) return parts.map(p => p.text).join(", ");
+    const shown = parts.slice(0, 3);
+    const covered = shown.reduce((a, p) => a + p.n, 0);
+    return shown.map(p => p.text).join(", ") + ` 외 ${days.length - covered}일`;
+  }
+
+  const dayPanels = {
+    flash: { grid: document.getElementById("flashDayGrid"), panel: document.getElementById("flashDayPanel"), sel: flashSel, key: "nhv_fdays" },
+    quiz: { grid: document.getElementById("quizDayGrid"), panel: document.getElementById("quizDayPanel"), sel: quizSel, key: "nhv_qdays" }
+  };
+  const quizScopeDaysChip = document.getElementById("quizScopeDays");
+
+  function buildDayPanel(which) {
+    const dp = dayPanels[which];
+    dp.grid.innerHTML = "";
+    for (let start = 1; start <= 50; start += 5) {
+      const rangeBtn = document.createElement("button");
+      rangeBtn.type = "button";
+      rangeBtn.className = "day-range-btn";
+      rangeBtn.dataset.rangeStart = String(start);
+      rangeBtn.textContent = pad2(start) + "–" + pad2(start + 4);
+      rangeBtn.setAttribute("aria-label", `DAY ${pad2(start)}~${pad2(start + 4)} 다섯 개 한 번에`);
+      rangeBtn.addEventListener("click", () => {
+        const days = [start, start + 1, start + 2, start + 3, start + 4];
+        const allOn = days.every(d => dp.sel.has(d));
+        days.forEach(d => { if (allOn) dp.sel.delete(d); else dp.sel.add(d); });
+        afterDaySelChange(which);
+      });
+      dp.grid.appendChild(rangeBtn);
+      for (let d = start; d <= start + 4; d++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "day-btn";
+        b.dataset.day = String(d);
+        b.setAttribute("aria-pressed", "false");
+        const num = document.createElement("span");
+        num.className = "day-num";
+        num.textContent = pad2(d);
+        const cnt = document.createElement("span");
+        cnt.className = "day-count";
+        cnt.textContent = String(dayCounts[d]);
+        b.append(num, cnt);
+        b.addEventListener("click", () => {
+          if (dp.sel.has(d)) dp.sel.delete(d); else dp.sel.add(d);
+          afterDaySelChange(which);
+        });
+        dp.grid.appendChild(b);
+      }
+    }
+  }
+
+  function refreshDayPanel(which) {
+    const dp = dayPanels[which];
+    dp.grid.querySelectorAll(".day-btn").forEach(b => {
+      const on = dp.sel.has(Number(b.dataset.day));
+      b.classList.toggle("selected", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    dp.grid.querySelectorAll(".day-range-btn").forEach(b => {
+      const start = Number(b.dataset.rangeStart);
+      let n = 0;
+      for (let d = start; d < start + 5; d++) if (dp.sel.has(d)) n++;
+      b.classList.toggle("all", n === 5);
+      b.classList.toggle("some", n > 0 && n < 5);
+    });
+  }
+
+  function afterDaySelChange(which) {
+    const dp = dayPanels[which];
+    saveDaySel(dp.key, dp.sel);
+    refreshDayPanel(which);
+    if (which === "flash") updateFlashPoolInfo();
+    else updateQuizPoolInfo();
+  }
+
+  function applyDayQuick(which, mode) {
+    const dp = dayPanels[which];
+    if (mode === "all") ALL_DAYS.forEach(d => dp.sel.add(d));
+    else dp.sel.clear();
+    afterDaySelChange(which);
+  }
+
+  function refreshScopeUI() {
+    const isDeriv = curCat === "d";
+    // 훑기: 표제어·숙어 탭에서만 DAY 선택판 표시
+    document.querySelectorAll("#flashScopeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.fscope === fScope));
+    dayPanels.flash.panel.classList.toggle("hidden", isDeriv);
+    refreshDayPanel("flash");
+    // 퀴즈: 범위 칩 + DAY 선택판
+    quizScopeDaysChip.textContent = isDeriv ? "전체 파생어" : "선택한 DAY";
+    document.querySelectorAll("#quizScopeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.qscope === quizScope));
+    dayPanels.quiz.panel.classList.toggle("hidden", isDeriv);
+    dayPanels.quiz.panel.classList.toggle("disabled", quizScope === "flagged");
+    refreshDayPanel("quiz");
+    updateFlashPoolInfo();
+    updateQuizPoolInfo();
+  }
+
+  function tabKnownCount(tab) {
+    let k = 0;
+    TAB_CATS[tab].forEach(c => knownByCat[c].forEach(s => k += s.size));
+    return k;
+  }
+  function tabFlagCount(tab) {
+    let f = 0;
+    TAB_CATS[tab].forEach(c => flagByCat[c].forEach(s => f += s.size));
+    return f;
+  }
+
+  function updateStats() {
+    const words = POOLS[curCat];
+    const k = tabKnownCount(curCat);
+    const f = tabFlagCount(curCat);
+    statTotalEl.textContent = words.length.toLocaleString();
+    statKnownEl.textContent = k.toLocaleString();
+    statFlagEl.textContent = f.toLocaleString();
+
+    const tiers = TIERS[curCat];
+    let tierIdx = 0;
+    for (let i = tiers.length - 1; i >= 0; i--) {
+      if (k >= tiers[i].min) { tierIdx = i; break; }
+    }
+    if (lastTierIdx[curCat] !== -1 && tierIdx > lastTierIdx[curCat]) {
+      const toast = document.getElementById("lvToast");
+      toast.textContent = `경지 상승! ${tiers[tierIdx].name.split(" · ")[0]}`;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+    lastTierIdx[curCat] = tierIdx;
+
+    const cur = tiers[tierIdx];
+    const nxt = tiers[tierIdx + 1];
+    document.getElementById("lvBadge").textContent = `${TAB_NAME[curCat]} · STAGE ${tierIdx + 1} / ${tiers.length}`;
+    document.getElementById("lvName").textContent = cur.name;
+    document.getElementById("lvBig").innerHTML = `${k.toLocaleString()} <span>/ ${words.length.toLocaleString()}</span>`;
+    document.getElementById("todayCount").textContent = `오늘 외운 단어 +${getTodayAdded()}개`;
+    updateQuizPoolInfo();
+
+    if (nxt) {
+      const remain = nxt.min - k;
+      const span = nxt.min - cur.min;
+      const pct = span > 0 ? Math.min(100, Math.max(0, ((k - cur.min) / span) * 100)) : 0;
+      document.getElementById("lvNext").textContent = `${nxt.name.split(" · ")[0]}까지 ${remain.toLocaleString()}개`;
+      document.getElementById("lvBar").style.width = pct.toFixed(1) + "%";
+    } else {
+      document.getElementById("lvNext").textContent = "최고 경지 달성!";
+      document.getElementById("lvBar").style.width = "100%";
+    }
+  }
+
+  function reshuffleListOrder() {
+    const ids = POOLS[curCat].map(w => w.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    shuffleRank = new Map();
+    ids.forEach((id, idx) => shuffleRank.set(id, idx));
+  }
+
+  function applyListFilters() {
+    const scope = parseScope(unitSelect.value);
+    const q = searchInput.value.trim().toLowerCase();
+    filteredItems = POOLS[curCat].filter(item => {
+      if (!inScope(item, scope)) return false;
+      if (curFilter === "known" && !isKnown(item)) return false;
+      if (curFilter === "unknown" && isKnown(item)) return false;
+      if (curFilter === "flagged" && !isFlagged(item)) return false;
+      if (q && !item.en.toLowerCase().includes(q) && !item.ko.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (curSort === "az") {
+      filteredItems.sort((a, b) => a.en.toLowerCase().localeCompare(b.en.toLowerCase()));
+    } else if (curSort === "shuffle") {
+      if (shuffleRank.size === 0) reshuffleListOrder();
+      filteredItems.sort((a, b) => (shuffleRank.get(a.id) ?? 0) - (shuffleRank.get(b.id) ?? 0));
+    }
+  }
+
+  function buildDerivChips(item, mode) {
+    const wrap = document.createElement("div");
+    wrap.className = "deriv-chips";
+    const label = document.createElement("span");
+    label.className = "deriv-label";
+    label.textContent = "파생어";
+    wrap.appendChild(label);
+    item.derivs.forEach(dw => {
+      const chip = document.createElement("span");
+      chip.className = "deriv-chip";
+      chip.textContent = mode === "full" ? `${dw.en} · ${dw.ko}` : dw.en;
+      wrap.appendChild(chip);
+    });
+    return wrap;
+  }
+
+  function renderList() {
+    updateStats();
+    applyListFilters();
+    const total = filteredItems.length;
+    showingCountEl.textContent = `${total.toLocaleString()}개 단어`;
+    maskHintEl.textContent = curMask === "none" ? "" : "단어를 탭하면 가린 내용이 보여요";
+
+    if (total === 0) {
+      wordListEl.innerHTML = `<div class="empty">조건에 맞는 단어가 없어요.</div>`;
+      loadMoreBtn.classList.add("hidden");
+      return;
+    }
+
+    const slice = filteredItems.slice(0, pageLimit);
+    const frag = document.createDocumentFragment();
+    slice.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "word-row";
+
+      const main = document.createElement("div");
+      main.className = "word-main";
+
+      const enEl = document.createElement("div");
+      enEl.className = "word-en" + (curMask === "en" && !revealedIds.has(item.id) ? " masked" : "");
+      enEl.textContent = item.en;
+
+      const koEl = document.createElement("div");
+      koEl.className = "word-ko" + (curMask === "ko" && !revealedIds.has(item.id) ? " masked" : "");
+      koEl.textContent = item.ko;
+
+      const unitEl = document.createElement("div");
+      unitEl.className = "word-unit";
+      setUnit(unitEl, item);
+
+      main.append(enEl, koEl, unitEl);
+      if (item.derivs && item.derivs.length && curMask !== "en") {
+        main.appendChild(buildDerivChips(item, "list"));
+      }
+
+      if (curMask !== "none") {
+        row.addEventListener("click", () => {
+          if (revealedIds.has(item.id)) revealedIds.delete(item.id);
+          else revealedIds.add(item.id);
+          enEl.classList.toggle("masked", curMask === "en" && !revealedIds.has(item.id));
+          koEl.classList.toggle("masked", curMask === "ko" && !revealedIds.has(item.id));
+        });
+      }
+
+      const acts = document.createElement("div");
+      acts.className = "word-actions";
+
+      const flagBtn = document.createElement("button");
+      flagBtn.className = "icon-btn" + (isFlagged(item) ? " flagged" : "");
+      flagBtn.textContent = isFlagged(item) ? "★" : "☆";
+      flagBtn.setAttribute("aria-label", "체크");
+      flagBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFlagged(item);
+        renderList();
+      });
+
+      const knownBtn = document.createElement("button");
+      knownBtn.className = "icon-btn" + (isKnown(item) ? " known" : "");
+      knownBtn.textContent = isKnown(item) ? "외움" : "체크";
+      knownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleKnown(item);
+        renderList();
+      });
+
+      acts.append(flagBtn, knownBtn);
+      row.append(main, acts);
+      frag.appendChild(row);
+    });
+
+    wordListEl.innerHTML = "";
+    wordListEl.appendChild(frag);
+
+    if (total > pageLimit) {
+      loadMoreBtn.textContent = `더 보기 (${(total - pageLimit).toLocaleString()}개 남음)`;
+      loadMoreBtn.classList.remove("hidden");
+    } else {
+      loadMoreBtn.classList.add("hidden");
+    }
+  }
+
+  // Events for List Tab
+  unitSelect.addEventListener("change", () => {
+    rememberListScope();
+    pageLimit = 80;
+    renderList();
+  });
+  searchInput.addEventListener("input", () => { pageLimit = 80; renderList(); });
+  loadMoreBtn.addEventListener("click", () => { pageLimit += 100; renderList(); });
+
+  document.getElementById("filterChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    curFilter = btn.dataset.filter;
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    pageLimit = 80;
+    renderList();
+  });
+
+  document.getElementById("sortChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    curSort = btn.dataset.sort;
+    if (curSort === "shuffle") reshuffleListOrder();
+    document.querySelectorAll("#sortChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    pageLimit = 80;
+    renderList();
+  });
+
+  document.getElementById("maskChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    curMask = btn.dataset.mask;
+    revealedIds.clear();
+    document.querySelectorAll("#maskChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderList();
+  });
+
+  // Category switch (표제어 / 파생어 / 숙어)
+  function switchCat(cat) {
+    if (!POOLS[cat] || cat === curCat) return;
+    curCat = cat;
+    try { sessionStorage.setItem("nhv_cat", cat); } catch (e) {}
+    document.querySelectorAll("#catTabs .cat-btn").forEach(b => {
+      const on = b.dataset.cat === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    pageLimit = 80;
+    revealedIds.clear();
+    shuffleRank = new Map();
+    if (curSort === "shuffle") reshuffleListOrder();
+
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    document.getElementById("flashRun").classList.add("hidden");
+    document.getElementById("flashDone").classList.add("hidden");
+    document.getElementById("flashSetup").classList.remove("hidden");
+    quizRun.classList.add("hidden");
+    quizResult.classList.add("hidden");
+    quizSetup.classList.remove("hidden");
+
+    fillUnitSelects();
+    renderList();
+    refreshScopeUI();
+  }
+  document.getElementById("catTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".cat-btn");
+    if (!btn) return;
+    switchCat(btn.dataset.cat);
+  });
+
+  // Tab switching
+  function switchTab(tab) {
+    const isList = tab === "list";
+    const isFlash = tab === "flash";
+    const isQuiz = tab === "quiz";
+    tabListBtn.classList.toggle("active", isList);
+    tabFlashBtn.classList.toggle("active", isFlash);
+    tabQuizBtn.classList.toggle("active", isQuiz);
+    tabListBtn.setAttribute("aria-selected", String(isList));
+    tabFlashBtn.setAttribute("aria-selected", String(isFlash));
+    tabQuizBtn.setAttribute("aria-selected", String(isQuiz));
+    viewList.classList.toggle("hidden", !isList);
+    viewFlash.classList.toggle("hidden", !isFlash);
+    viewQuiz.classList.toggle("hidden", !isQuiz);
+    try { sessionStorage.setItem("nhv_tab", tab); } catch (e) {}
+    if (isList) renderList();
+    if (isFlash) updateFlashPoolInfo();
+    if (isQuiz) updateQuizPoolInfo();
+  }
+  tabListBtn.addEventListener("click", () => switchTab("list"));
+  tabFlashBtn.addEventListener("click", () => switchTab("flash"));
+  tabQuizBtn.addEventListener("click", () => switchTab("quiz"));
+
+  // Flashcard Logic
+  let fScope = "unknown";
+  try {
+    const fs = sessionStorage.getItem("nhv_fscope");
+    if (fs === "unknown" || fs === "flagged" || fs === "all") fScope = fs;
+  } catch (e) {}
+  let flashItems = [];
+  let flashIdx = 0;
+  let flashKnownCount = 0;
+  let flashRevealed = false;
+
+  function buildFlashPool() {
+    let pool = POOLS[curCat].filter(item => {
+      if (curCat === "hi" && !flashSel.has(item.day)) return false;
+      if (fScope === "unknown" && isKnown(item)) return false;
+      if (fScope === "flagged" && !isFlagged(item)) return false;
+      return true;
+    });
+    const ord = document.getElementById("flashOrderSelect").value;
+    if (ord === "shuffle") pool = shuffle(pool);
+    else if (ord === "az") pool.sort((a, b) => a.en.toLowerCase().localeCompare(b.en.toLowerCase()));
+    return pool;
+  }
+
+  function updateFlashPoolInfo() {
+    const el = document.getElementById("flashPoolInfo");
+    const pool = buildFlashPool();
+    if (curCat === "d") {
+      el.textContent = `전체 파생어 · 총 ${pool.length.toLocaleString()}단어`;
+    } else if (flashSel.size === 0) {
+      el.textContent = "DAY를 선택하세요";
+    } else {
+      el.textContent = `선택: ${dayRangeText(flashSel)} · 총 ${pool.length.toLocaleString()}단어`;
+    }
+    document.getElementById("startFlashBtn").disabled = pool.length === 0;
+  }
+
+  document.getElementById("flashScopeChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    fScope = btn.dataset.fscope;
+    try { sessionStorage.setItem("nhv_fscope", fScope); } catch (e2) {}
+    document.querySelectorAll("#flashScopeChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    updateFlashPoolInfo();
+  });
+  document.getElementById("flashDayAll").addEventListener("click", () => applyDayQuick("flash", "all"));
+  document.getElementById("flashDayClear").addEventListener("click", () => applyDayQuick("flash", "clear"));
+  document.getElementById("flashOrderSelect").addEventListener("change", updateFlashPoolInfo);
+
+  function renderFlashCard() {
+    if (flashIdx >= flashItems.length) {
+      document.getElementById("flashRun").classList.add("hidden");
+      document.getElementById("flashDone").classList.remove("hidden");
+      document.getElementById("fDoneMsg").textContent = `${flashItems.length}개 훑기 끝 · 새로 외움 ${flashKnownCount}개`;
+      return;
+    }
+    const item = flashItems[flashIdx];
+    flashRevealed = false;
+    document.getElementById("fProgText").textContent = `${flashIdx + 1} / ${flashItems.length}`;
+    document.getElementById("fBar").style.width = `${(flashIdx / flashItems.length) * 100}%`;
+    setUnit(document.getElementById("fUnit"), item);
+    document.getElementById("fEn").textContent = item.en;
+    document.getElementById("fKo").textContent = item.ko;
+    document.getElementById("fKo").classList.add("hidden");
+    document.getElementById("fExEn").textContent = item.ex || "";
+    document.getElementById("fExKo").textContent = item.trans || "";
+    document.getElementById("fEx").classList.add("hidden");
+    document.getElementById("fHint").classList.remove("hidden");
+    const fd = document.getElementById("fDerivs");
+    fd.innerHTML = "";
+    fd.classList.add("hidden");
+    if (item.derivs && item.derivs.length) {
+      const label = document.createElement("span");
+      label.className = "deriv-label";
+      label.textContent = "파생어";
+      fd.appendChild(label);
+      item.derivs.forEach(dw => {
+        const chip = document.createElement("span");
+        chip.className = "deriv-chip";
+        chip.textContent = `${dw.en} · ${dw.ko}`;
+        fd.appendChild(chip);
+      });
+    }
+    document.getElementById("fBackBtn").disabled = flashIdx === 0;
+  }
+
+  function startFlash() {
+    flashItems = buildFlashPool();
+    if (flashItems.length === 0) {
+      document.getElementById("flashPoolInfo").textContent = "선택한 조건에 해당하는 단어가 없어요.";
+      return;
+    }
+    flashIdx = 0;
+    flashKnownCount = 0;
+    document.getElementById("flashSetup").classList.add("hidden");
+    document.getElementById("flashDone").classList.add("hidden");
+    document.getElementById("flashRun").classList.remove("hidden");
+    renderFlashCard();
+  }
+
+  document.getElementById("startFlashBtn").addEventListener("click", startFlash);
+  document.getElementById("fAgainBtn").addEventListener("click", startFlash);
+  document.getElementById("fExitBtn").addEventListener("click", () => {
+    document.getElementById("flashRun").classList.add("hidden");
+    document.getElementById("flashSetup").classList.remove("hidden");
+    updateFlashPoolInfo();
+  });
+  document.getElementById("fResetBtn").addEventListener("click", () => {
+    document.getElementById("flashDone").classList.add("hidden");
+    document.getElementById("flashSetup").classList.remove("hidden");
+    updateFlashPoolInfo();
+  });
+  document.getElementById("flashCard").addEventListener("click", () => {
+    flashRevealed = !flashRevealed;
+    document.getElementById("fKo").classList.toggle("hidden", !flashRevealed);
+    document.getElementById("fHint").classList.toggle("hidden", flashRevealed);
+    const exEl = document.getElementById("fEx");
+    const hasEx = !!(document.getElementById("fExEn").textContent);
+    exEl.classList.toggle("hidden", !(flashRevealed && hasEx));
+    const fd = document.getElementById("fDerivs");
+    const has = fd.children.length > 0;
+    fd.classList.toggle("hidden", !(flashRevealed && has));
+  });
+  document.getElementById("fBackBtn").addEventListener("click", () => {
+    if (flashIdx > 0) { flashIdx--; renderFlashCard(); }
+  });
+  document.getElementById("fPassBtn").addEventListener("click", () => {
+    flashIdx++;
+    renderFlashCard();
+  });
+  document.getElementById("fFlagBtn").addEventListener("click", () => {
+    const item = flashItems[flashIdx];
+    setFlagged(item, true);
+    updateStats();
+    flashIdx++;
+    renderFlashCard();
+  });
+  document.getElementById("fKnownBtn").addEventListener("click", () => {
+    const item = flashItems[flashIdx];
+    if (!isKnown(item)) {
+      toggleKnown(item);
+      flashKnownCount++;
+      updateStats();
+    }
+    flashIdx++;
+    renderFlashCard();
+  });
+
+  // Quiz Logic
+  let quizDir = "en2ko";
+  let quizCount = 20; // 숫자 또는 "all"(범위 전체)
+  try {
+    const qc = sessionStorage.getItem("nhv_qcnt");
+    if (qc === "all") quizCount = "all";
+    else if (qc && Number(qc) > 0) quizCount = Number(qc);
+  } catch (e) {}
+  let quizItems = [];
+  let quizIdx = 0;
+  let quizCorrect = 0;
+  let quizWrongs = [];
+  let quizCorrectItems = [];
+  let quizStreak = 0;
+  let autoNextTimer = null;
+  let answered = false;
+
+  document.getElementById("quizDirChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    quizDir = btn.dataset.dir;
+    document.querySelectorAll("#quizDirChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+  });
+
+  function syncQuizCountChips() {
+    document.querySelectorAll("#quizCountChips .chip").forEach(c => {
+      const v = c.dataset.cnt === "all" ? "all" : Number(c.dataset.cnt);
+      c.classList.toggle("active", v === quizCount);
+    });
+  }
+  function quizLimit() {
+    return quizCount === "all" ? Infinity : quizCount;
+  }
+  document.getElementById("quizCountChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    quizCount = btn.dataset.cnt === "all" ? "all" : Number(btn.dataset.cnt);
+    try { sessionStorage.setItem("nhv_qcnt", btn.dataset.cnt); } catch (e2) {}
+    syncQuizCountChips();
+    updateQuizPoolInfo();
+  });
+
+  function quizPool() {
+    if (curCat === "d") {
+      return quizScope === "flagged" ? POOLS.d.filter(isFlagged) : POOLS.d;
+    }
+    if (quizScope === "flagged") return POOLS.hi.filter(isFlagged);
+    return POOLS.hi.filter(x => quizSel.has(x.day));
+  }
+  function updateQuizPoolInfo() {
+    const el = document.getElementById("quizPoolInfo");
+    if (!el) return;
+    const pool = quizPool();
+    const n = Math.min(quizLimit(), pool.length);
+    if (curCat === "d") {
+      el.textContent = `${quizScope === "flagged" ? "체크·오답 단어만" : "전체 파생어"} · 총 ${pool.length.toLocaleString()}단어 · ${n.toLocaleString()}문제 출제`;
+    } else if (quizScope === "flagged") {
+      el.textContent = `체크·오답 단어만 · 총 ${pool.length.toLocaleString()}단어 · ${n.toLocaleString()}문제 출제`;
+    } else if (quizSel.size === 0) {
+      el.textContent = "DAY를 선택하세요";
+    } else {
+      el.textContent = `선택: ${dayRangeText(quizSel)} · 총 ${pool.length.toLocaleString()}단어 · ${n.toLocaleString()}문제 출제`;
+    }
+    document.getElementById("startQuizBtn").disabled = pool.length === 0;
+  }
+  document.getElementById("quizScopeChips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    quizScope = btn.dataset.qscope === "flagged" ? "flagged" : "days";
+    try { sessionStorage.setItem("nhv_qscope", quizScope); } catch (e2) {}
+    document.querySelectorAll("#quizScopeChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    dayPanels.quiz.panel.classList.toggle("disabled", quizScope === "flagged");
+    updateQuizPoolInfo();
+  });
+  document.getElementById("quizDayAll").addEventListener("click", () => applyDayQuick("quiz", "all"));
+  document.getElementById("quizDayClear").addEventListener("click", () => applyDayQuick("quiz", "clear"));
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuizWithPool(pool) {
+    if (pool.length === 0) {
+      document.getElementById("startQuizBtn").textContent = "해당 범위에 단어가 없어요";
+      setTimeout(() => { document.getElementById("startQuizBtn").textContent = "퀴즈 시작"; }, 1400);
+      return;
+    }
+    quizItems = shuffle(pool).slice(0, Math.min(quizLimit(), pool.length));
+    quizIdx = 0;
+    quizCorrect = 0;
+    quizStreak = 0;
+    quizWrongs = [];
+    quizCorrectItems = [];
+    quizSetup.classList.add("hidden");
+    quizResult.classList.add("hidden");
+    quizRun.classList.remove("hidden");
+    renderQuestion();
+  }
+
+  document.getElementById("startQuizBtn").addEventListener("click", () => {
+    startQuizWithPool(quizPool());
+  });
+
+  function renderQuestion() {
+    answered = false;
+    const item = quizItems[quizIdx];
+    const total = quizItems.length;
+    document.getElementById("qProgText").textContent = `${quizIdx + 1} / ${total}`;
+    document.getElementById("qScoreText").textContent = `맞음 ${quizCorrect}`;
+    document.getElementById("qBar").style.width = `${((quizIdx) / total) * 100}%`;
+    setUnit(document.getElementById("qUnitTag"), item);
+    document.getElementById("qText").textContent = quizDir === "en2ko" ? item.en : item.ko;
+    document.getElementById("nextQBtn").classList.add("hidden");
+
+    // Pick 3 distractors: prefer the selected DAY / 5-day scope, then fill from the rest of the same category
+    const field = quizDir === "en2ko" ? "ko" : "en";
+    const used = new Set([item[field]]);
+    const distractors = [];
+    function addDistractors(cands) {
+      for (const cand of shuffle(cands)) {
+        if (distractors.length >= 3) break;
+        if (cand === item) continue;
+        const txt = cand[field];
+        if (!txt || used.has(txt)) continue;
+        used.add(txt);
+        distractors.push({ text: txt, isCorrect: false });
+      }
+    }
+    const distPool = POOLS[curCat];
+    if (curCat === "hi") {
+      // 같은 DAY 안에서 먼저 섞고(38~40단어라 항상 충분), 모자라면 전체에서 보충
+      addDistractors(distPool.filter(c => c.day === item.day));
+    }
+    if (distractors.length < 3) addDistractors(distPool);
+    const choices = shuffle([
+      { text: item[field], isCorrect: true },
+      ...distractors
+    ]);
+
+    const optsEl = document.getElementById("qOpts");
+    optsEl.innerHTML = "";
+    choices.forEach((ch, idx) => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.innerHTML = `<span class="opt-num">${idx + 1}</span><span></span>`;
+      b.lastChild.textContent = ch.text;
+      b.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+        const allBtns = optsEl.querySelectorAll(".opt-btn");
+        allBtns.forEach((btn, i) => {
+          if (choices[i].isCorrect) btn.classList.add("correct");
+        });
+        const streakEl = document.getElementById("qStreak");
+        if (ch.isCorrect) {
+          quizCorrect++;
+          quizStreak++;
+          quizCorrectItems.push(item);
+          if (quizStreak >= 2) {
+            streakEl.textContent = `${quizStreak}연속 정답`;
+            streakEl.classList.remove("hidden");
+          }
+          autoNextTimer = setTimeout(() => {
+            quizIdx++;
+            if (quizIdx < quizItems.length) renderQuestion();
+            else showQuizResult();
+          }, 420);
+        } else {
+          quizStreak = 0;
+          streakEl.classList.add("hidden");
+          b.classList.add("wrong");
+          quizWrongs.push(item);
+          setFlagged(item, true);
+          const nextBtn = document.getElementById("nextQBtn");
+          nextBtn.textContent = quizIdx + 1 < total ? "다음 문제" : "결과 보기";
+          nextBtn.classList.remove("hidden");
+        }
+        document.getElementById("qScoreText").textContent = `맞음 ${quizCorrect}`;
+        document.getElementById("qBar").style.width = `${((quizIdx + 1) / total) * 100}%`;
+      });
+      optsEl.appendChild(b);
+    });
+  }
+
+  document.getElementById("nextQBtn").addEventListener("click", () => {
+    quizIdx++;
+    if (quizIdx < quizItems.length) renderQuestion();
+    else showQuizResult();
+  });
+
+  function showQuizResult() {
+    quizRun.classList.add("hidden");
+    quizResult.classList.remove("hidden");
+    const total = quizItems.length;
+    const pct = Math.round((quizCorrect / total) * 100);
+    document.getElementById("resScore").innerHTML = `${quizCorrect} / ${total} <span>(${pct}%)</span>`;
+
+    const retryBtn = document.getElementById("retryWrongBtn");
+    const markBtn = document.getElementById("markCorrectBtn");
+    const wrongSec = document.getElementById("wrongSection");
+    const wrongList = document.getElementById("wrongList");
+    if (quizCorrectItems.length === 0) {
+      markBtn.classList.add("hidden");
+    } else {
+      markBtn.classList.remove("hidden");
+      markBtn.disabled = false;
+      markBtn.textContent = `맞힌 ${quizCorrectItems.length}개 외움 처리`;
+    }
+    if (quizWrongs.length === 0) {
+      retryBtn.classList.add("hidden");
+      wrongSec.classList.add("hidden");
+    } else {
+      retryBtn.classList.remove("hidden");
+      wrongSec.classList.remove("hidden");
+      document.getElementById("wrongTitle").textContent = `틀린 단어 (${quizWrongs.length}개 · 자동 체크됨)`;
+      wrongList.innerHTML = "";
+      quizWrongs.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "word-row";
+        const main = document.createElement("div");
+        main.className = "word-main";
+        const en = document.createElement("div");
+        en.className = "word-en";
+        en.textContent = item.en;
+        const ko = document.createElement("div");
+        ko.className = "word-ko";
+        ko.textContent = item.ko;
+        const un = document.createElement("div");
+        un.className = "word-unit";
+        setUnit(un, item);
+        main.append(en, ko, un);
+        if (item.derivs && item.derivs.length) main.appendChild(buildDerivChips(item, "list"));
+        row.appendChild(main);
+        wrongList.appendChild(row);
+      });
+    }
+    updateStats();
+  }
+
+  document.getElementById("markCorrectBtn").addEventListener("click", () => {
+    let newlyAdded = 0;
+    quizCorrectItems.forEach(item => {
+      const s = knownByCat[item.cat][item.uIdx];
+      if (!s.has(item.idx)) {
+        s.add(item.idx);
+        newlyAdded++;
+        saveUnitSet("nhv_k_" + item.cat + "_", item.uIdx, s);
+      }
+    });
+    if (newlyAdded > 0) bumpTodayAdded(newlyAdded);
+    const markBtn = document.getElementById("markCorrectBtn");
+    markBtn.disabled = true;
+    markBtn.textContent = "외움 처리 완료!";
+    updateStats();
+  });
+  document.getElementById("retryWrongBtn").addEventListener("click", () => {
+    if (quizWrongs.length > 0) startQuizWithPool(quizWrongs);
+  });
+  document.getElementById("backSetupBtn").addEventListener("click", () => {
+    quizResult.classList.add("hidden");
+    quizSetup.classList.remove("hidden");
+  });
+
+  // Init
+  document.getElementById("catCountHI").textContent = POOLS.hi.length.toLocaleString();
+  document.getElementById("catCountD").textContent = POOLS.d.length.toLocaleString();
+  const grandTotal = CATS.h.length + CATS.d.length + CATS.i.length;
+  document.getElementById("totalMeta").textContent = "전체 " + grandTotal.toLocaleString() + "단어";
+
+  let savedCat = "hi";
+  try {
+    const sc = sessionStorage.getItem("nhv_cat");
+    const norm = sc === "h" || sc === "i" ? "hi" : sc;
+    if (norm && POOLS[norm] && POOLS[norm].length) savedCat = norm;
+  } catch (e) {}
+  curCat = savedCat;
+  document.querySelectorAll("#catTabs .cat-btn").forEach(b => {
+    const on = b.dataset.cat === curCat;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+
+  syncQuizCountChips();
+  buildDayPanel("flash");
+  buildDayPanel("quiz");
+  fillUnitSelects();
+  renderList();
+  refreshScopeUI();
+
+  let savedTab = "list";
+  try { savedTab = sessionStorage.getItem("nhv_tab") || "list"; } catch (e) {}
+  if (savedTab === "quiz") switchTab("quiz");
+  else if (savedTab === "flash") switchTab("flash");
+})();
+</script>
+<script>
+  // PWA: 오프라인 캐시 + 빠른 재방문을 위한 서비스 워커 등록
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
